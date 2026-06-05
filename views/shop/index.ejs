@@ -1,0 +1,59 @@
+<%- include('../includes/head.ejs') %>
+    <link rel="stylesheet" href="/css/product.css">
+    </head>
+
+    <body>
+        <%- include('../includes/navigation.ejs') %>
+
+            <main>
+                <h1 class="page-title">
+                    <i data-lucide="sparkles"></i>
+                    <span>Featured Collection</span>
+                </h1>
+
+                <% if (prods.length> 0) { %>
+                    <div class="grid">
+                        <% for (let product of prods) { %>
+                            <article class="card product-item">
+                                <div class="card__image">
+                                    <img src="<%= product.imageUrl %>" alt="<%= product.title %>">
+                                </div>
+                                <div class="card__header">
+                                    <h1 class="product__title">
+                                        <%= product.title %>
+                                    </h1>
+                                    <span class="product__price">$<%= product.price %></span>
+                                </div>
+                                <div class="card__content">
+                                    <p class="product__description">
+                                        <%= product.description %>
+                                    </p>
+                                </div>
+                                <div class="card__actions">
+                                    <a class="btn" style="background-color: green;" href="/products/<%= product.id %>">
+                                        <i data-lucide="file-text"></i>
+                                        <span>View Details</span>
+                                    </a>
+                                    <button class="btn">
+                                        <i data-lucide="shopping-cart"></i>
+                                        <span>Add to Cart</span>
+                                    </button>
+                                </div>
+                            </article>
+                            <% } %>
+                    </div>
+                    <% } else { %>
+                        <div class="empty-state">
+                            <div class="empty-state-icon">
+                                <i data-lucide="package-search"></i>
+                            </div>
+                            <h1>No Products Found</h1>
+                            <p>Start by adding some amazing items to the shop inventory via the admin dashboard.</p>
+                            <a href="/admin/add-product" class="btn">
+                                <i data-lucide="plus-circle"></i>
+                                <span>Add a Product</span>
+                            </a>
+                        </div>
+                        <% } %>
+            </main>
+            <%- include('../includes/end.ejs') %>

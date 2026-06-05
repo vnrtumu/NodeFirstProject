@@ -1,0 +1,39 @@
+<%- include('../includes/head.ejs') %>
+    <link rel="stylesheet" href="/css/forms.css">
+    <link rel="stylesheet" href="/css/product.css">
+</head>
+
+<body>
+   <%- include('../includes/navigation.ejs') %>
+
+    <main>
+        <h1 class="page-title" style="text-align: center; justify-content: center; margin-top: 1rem;">
+            <i data-lucide="plus-circle"></i>
+            <span>Add New Product</span>
+        </h1>
+        
+        <form class="product-form" action="/admin/add-product" method="POST">
+            <div class="form-control">
+                <label for="title">Product Title</label>
+                <input type="text" name="title" id="title" placeholder="e.g. Premium Wireless Headphones" required>
+            </div>
+            <div class="form-control">
+                <label for="imageUrl">Image URL</label>
+                <input type="url" name="imageUrl" id="imageUrl" placeholder="e.g. https://images.unsplash.com/photo-..." required>
+            </div>
+            <div class="form-control">
+                <label for="price">Price ($)</label>
+                <input type="number" name="price" id="price" step="0.01" min="0.01" placeholder="e.g. 49.99" required>
+            </div>
+            <div class="form-control">
+                <label for="description">Description</label>
+                <textarea name="description" id="description" rows="5" placeholder="Provide a detailed description of the product highlights..." required></textarea>
+            </div>
+
+            <button class="btn" type="submit" style="width: 100%; margin-top: 0.5rem; padding: 0.8rem;">
+                <i data-lucide="plus"></i>
+                <span>Create Product</span>
+            </button>
+        </form>
+    </main>
+<%- include('../includes/end.ejs') %>

@@ -1,0 +1,19 @@
+<%- include('../includes/head.ejs') %>
+</head>
+
+<body>
+    <%- include('../includes/navigation.ejs') %>
+    <main>
+        <div class="empty-state">
+            <div class="empty-state-icon">
+                <i data-lucide="shopping-cart"></i>
+            </div>
+            <h1>Your Cart is Empty</h1>
+            <p>You haven't added any products to your shopping cart yet. Start browsing our catalog to find premium items!</p>
+            <a href="/products" class="btn">
+                <i data-lucide="arrow-right"></i>
+                <span>Browse Shop</span>
+            </a>
+        </div>
+    </main>
+<%- include('../includes/end.ejs') %>
